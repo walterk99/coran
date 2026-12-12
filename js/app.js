@@ -1,7 +1,7 @@
 import { $, reloj, limpio, coincide, peso } from './util.js'
 import { icono } from './iconos.js'
 import { ajustes } from './ajustes.js'
-import { cargar, recitadores, personas, pista, copias, formato, favoritas, FAVORITAS } from './catalogo.js'
+import { cargar, probarFlac, recitadores, personas, pista, copias, formato, favoritas, FAVORITAS } from './catalogo.js'
 import * as D from './descargas.js'
 import * as A from './audio.js'
 import { temas, poner as ponerTema } from './temas.js'
@@ -287,7 +287,7 @@ ponerTema(ajustes.tema)
 history.replaceState(null, '')
 history.scrollRestoration = 'manual'
 try {
-  await cargar()
+  await Promise.all([cargar(), probarFlac()])
   await D.abrir()
   A.recuperar()
   portada()

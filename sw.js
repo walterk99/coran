@@ -1,6 +1,6 @@
 // La app abre sin conexión. El audio no pasa por aquí: lo guarda js/descargas.js.
 // Al publicar, publicar.sh pone la versión: así los móviles saben que hay algo nuevo.
-const VERSION = '1c7dd99373'
+const VERSION = 'f6998a9c52'
 const CACHE = 'coran-' + VERSION
 const ARCHIVOS = ['./', 'catalogo.json', 'css/app.css', 'manifest.webmanifest', 'iconos/icono-192.png',
   ...['app', 'ajustes', 'audio', 'bienvenida', 'catalogo', 'descargas', 'iconos', 'letras', 'obrero', 'oidos', 'piezas', 'reproductor', 'temas', 'util'].map((n) => `js/${n}.js`),

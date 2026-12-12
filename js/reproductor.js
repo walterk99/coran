@@ -53,7 +53,7 @@ function montar(p) {
 
 export function pieDescarga() {
   const p = A.actual(), b = $('[data-h=esta]', repro); if (!p || !b) return
-  const d = D.estado.get(p.id), f = formato(p.rec)
+  const d = D.estado.get(p.id), f = A.enMp3() ? 'MP3' : formato(p.rec)
   b.innerHTML = d?.hecha ? `${f}, descargada` : d && !d.fallo ? `Descargando, ${Math.round(d.parte * 100)} %` : `${D.sePuede ? icono('descargar') : ''}${f}`
   b.disabled = !D.sePuede || (!!d && !d.fallo)
 }

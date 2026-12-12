@@ -10,7 +10,11 @@ import { barajar } from './util.js'
 export const audio = new EventTarget()
 export const NO = 0, TODAS = 1, UNA = 2
 const e = { cola: [], orden: [], i: -1, aleatorio: false, repetir: NO, suena: false, cargando: false, sinRed: false, apagado: null }
-let el = null, cargada = null, ultima = 0, fallos = 0, reintento = 0, cambiando = false, dormida = false, vigia = 0
+let aMp3 = false // un FLAC no ha arrancado: lo que quede de sesión, de internet se oye en MP3
+const copia = (p) => (aMp3 && copias(p).find((c) => c.ligera)) || copias(p)[0]
+/** Está sonando la copia MP3 aunque lo normal sería el FLAC. */
+export const enMp3 = () => { const p = actual(); return !!p && aMp3 && !locales.has(p.id) && !!copia(p).ligera }
+let el = null, cargada = null, ultima = 0, fallos = 0, reintento = 0, cambiando = false, dormida = false, vigia = 0, lenta = 0
 const locales = new Map() // id -> blob: de la que suena y de la siguiente, ya preparadas
 
 export const estadoAudio = e
@@ -38,7 +42,7 @@ function nuevo() {
 
 function cargar(ms = 0) {
   const p = actual(); if (!p) return
-  const s = (p.desde + ms) / 1000, c = copias(p)[0], u = locales.get(p.id) ?? c.urls[fallos % c.urls.length]
+  const s = (p.desde + ms) / 1000, c = copia(p), u = locales.get(p.id) ?? c.urls[fallos % c.urls.length]
   cambiando = true; ultima = ms; cargada = p.id
   el.src = s > 0 ? `${u}#t=${s.toFixed(3)}` : u
   el.quiero = s > 0 ? s : null
@@ -52,14 +56,22 @@ function arrancar() {
     cambiando = false
     if (x.name === 'NotAllowedError') { e.suena = false; e.cargando = false; dormida = document.hidden; avisar() }
   })
-  const antes = a.currentTime
-  clearTimeout(vigia)
+  const antes = a.currentTime, id = cargada
+  clearTimeout(vigia); clearTimeout(lenta)
+  lenta = setTimeout(() => { if (el === a && cargada === id && e.suena && !a.paused && !a.readyState) pasarAMp3() }, 9000)
   vigia = setTimeout(() => { // dice que suena pero no avanza: el fallo de iOS de arriba
     if (el !== a || !e.suena || a.paused || a.readyState < 3 || a.currentTime !== antes) return
     if (a.vuelto) { pausar(); return }
     const ms = posicion(); nuevo(); el.vuelto = true; cargar(ms); arrancar()
   }, 3500)
   avisar()
+}
+
+/** El FLAC no arranca: se sigue con la copia MP3 del mismo recitador, si la hay. */
+function pasarAMp3() {
+  const p = actual()
+  if (aMp3 || !p || locales.has(p.id) || !navigator.onLine || copia(p).ligera || copias(p).length < 2) return false
+  aMp3 = true; fallos = 0; cargar(ultima); if (e.suena) arrancar(); return true
 }
 
 /** Pone la pista actual. Si está descargada, antes hay que pedir su archivo al disco. */
@@ -103,7 +115,8 @@ function alFallar() {
   const p = actual(); if (!p || !el.getAttribute('src')) return
   const ms = ultima
   if (locales.has(p.id)) { URL.revokeObjectURL(locales.get(p.id)); locales.delete(p.id) }
-  if (++fallos <= copias(p)[0].urls.length * 2 && navigator.onLine) { setTimeout(() => { if (actual() === p) { cargar(ms); e.suena && arrancar() } }, 500 * fallos); return }
+  else if (pasarAMp3()) return
+  if (++fallos <= copia(p).urls.length * 2 && navigator.onLine) { setTimeout(() => { if (actual() === p) { cargar(ms); e.suena && arrancar() } }, 500 * fallos); return }
   cambiando = false; cargada = null; e.sinRed = true; e.cargando = false; avisar()
   clearTimeout(reintento); reintento = setTimeout(volverAProbar, 8000)
 }
