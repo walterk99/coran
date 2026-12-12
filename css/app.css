@@ -1,0 +1,172 @@
+/* El Corán Azul de Kairuán: pergamino teñido, letra cúfica en pan de oro. El oro solo se usa para lo que suena o está activo. */
+@font-face { font-family: Alegreya; src: url(../fonts/alegreya-sans-regular.woff2) format('woff2'); font-weight: 400; font-display: swap }
+@font-face { font-family: Alegreya; src: url(../fonts/alegreya-sans-medium.woff2) format('woff2'); font-weight: 500; font-display: swap }
+@font-face { font-family: Alegreya; src: url(../fonts/alegreya-sans-bold.woff2) format('woff2'); font-weight: 700; font-display: swap }
+
+:root {
+  --fondo: #0A1735; --alto: #13244C; --vivo: #2A3F75; --oro: #E3BE62; --plata: #A9B6D6; --tinta: #F4ECD8; --aviso: #F0A08C;
+  --hoja1: #F3DB97; --hoja2: #D9AF4E; --hoja3: #EBCB79; --hoja4: #C4953A;
+  --arriba: env(safe-area-inset-top, 0px); --abajo: env(safe-area-inset-bottom, 0px); --mini: 72px;
+  --suave: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
+[hidden] { display: none !important }
+html { background: var(--fondo); -webkit-text-size-adjust: 100% }
+body {
+  background: var(--fondo); color: var(--tinta); font: 400 17px/22px Alegreya, system-ui, sans-serif; font-feature-settings: 'lnum', 'tnum';
+  min-height: 100dvh; overscroll-behavior-y: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: background-color .35s;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; touch-action: manipulation }
+button:active { opacity: .7 }
+:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px }
+h1, h2 { font-weight: 700; font-size: 32px; line-height: 36px; text-wrap: balance }
+h2 { font-size: 24px; line-height: 28px }
+img { display: block; -webkit-user-drag: none }
+.i { width: 24px; height: 24px; flex: none; display: block }
+.plata { color: var(--plata) } .fino { font-size: 15px; line-height: 20px } .medio { font-size: 19px; line-height: 24px; font-weight: 500 }
+.una { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+/* La barra de la hora del iPhone siempre escribe en blanco: en el tema claro necesita un fondo oscuro detrás. */
+#techo { position: fixed; inset: 0 0 auto; height: var(--arriba); background: color-mix(in srgb, var(--fondo) 92%, transparent); z-index: 4 }
+[data-tema=pergamino] #techo { background: #23190B; z-index: 40 }
+
+/* Portada */
+#pantalla { max-width: 640px; margin: 0 auto; padding-bottom: calc(var(--mini) + var(--abajo) + 20px) }
+.titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(var(--arriba) + 20px) 20px 20px }
+.pastilla { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 14px; border-radius: 24px; background: var(--vivo); font-weight: 500; white-space: nowrap }
+.pastilla .i { width: 22px; height: 22px }
+.rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; padding: 0 20px }
+.caratula { padding-bottom: 16px; display: flex; flex-direction: column; justify-content: flex-start }
+.caratula span { padding: 8px 0 4px; min-height: 56px; display: block }
+.cara { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; object-fit: cover; background: var(--alto) }
+.cara.estrella { display: grid; place-items: center; background: var(--vivo) }
+.cara.estrella .i { width: 50%; height: 50% }
+.suena, .suena .ar { color: var(--oro) }
+.ajustes { padding: 8px 20px 12px }
+.fila { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0 }
+.fila > .i { color: var(--plata) }
+.fila > div { flex: 1; min-width: 0 }
+.punta { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--plata); background: linear-gradient(135deg, var(--fondo) 50%, var(--oro) 50%) }
+.palanca { width: 52px; height: 32px; border-radius: 16px; border: 2px solid var(--plata); position: relative; flex: none; transition: background .2s, border-color .2s }
+.palanca::after { content: ''; position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--plata); transition: transform .2s var(--suave), background .2s }
+[aria-checked=true] .palanca, .palanca[aria-checked=true] { background: var(--oro); border-color: var(--oro) }
+[aria-checked=true] .palanca::after { transform: translateX(20px) scale(1.3); background: var(--fondo) }
+
+/* Álbum */
+.cabecera { padding: calc(var(--arriba) + 12px) 20px 0; background: linear-gradient(color-mix(in srgb, var(--tono, var(--vivo)) 55%, var(--fondo)), var(--fondo) 400px) }
+.cabecera > .cara { width: 216px; margin: 0 auto }
+.cabecera h1 { padding-top: 18px }
+.versiones { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px }
+.versiones button { height: 44px; padding: 0 16px; border-radius: 22px; background: var(--vivo); font-weight: 500 }
+.versiones [aria-pressed=true] { background: var(--tinta); color: var(--fondo) }
+.mandos { display: flex; align-items: center; gap: 6px; padding: 10px 0 16px }
+.mandos .bajar { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 56px; min-width: 0 }
+.mandos .bajar .i { color: var(--plata) }
+.redondo { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; flex: none }
+.redondo .i { width: 28px; height: 28px }
+.gordo { width: 64px; height: 64px; background: var(--tinta); color: var(--fondo) }
+.gordo .i { width: 36px; height: 36px }
+.buscador { display: flex; align-items: center; gap: 10px; height: 48px; padding-left: 14px; border-radius: 12px; background: var(--alto) }
+.buscador .i { width: 20px; height: 20px; color: var(--plata) }
+.buscador input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--tinta); font: inherit; caret-color: var(--oro); user-select: text; -webkit-user-select: text; appearance: none }
+.buscador input::placeholder { color: var(--plata); opacity: 1 }
+.buscador input::-webkit-search-cancel-button { display: none }
+.buscador button { width: 48px; height: 48px; display: grid; place-items: center }
+.filtros { display: flex; gap: 4px; margin: 8px 0 6px -12px }
+.filtros button { min-height: 44px; padding: 0 12px; color: var(--plata); font-weight: 500 }
+.filtros [aria-pressed=true] { color: var(--oro) }
+.barra { position: fixed; inset: 0 0 auto; z-index: 5; height: calc(var(--arriba) + 56px); padding-top: var(--arriba); display: flex; align-items: center; pointer-events: none }
+.barra::before { content: ''; position: absolute; inset: 0; background: var(--fondo); opacity: var(--plegado, 0) }
+.barra button { pointer-events: auto; width: 48px; height: 48px; margin-left: 8px; display: grid; place-items: center; position: relative }
+.barra button .i { width: 28px; height: 28px }
+.barra b { position: absolute; left: 64px; right: 64px; text-align: center; opacity: var(--plegado, 0); font-size: 19px; font-weight: 500 }
+.buscando .cabecera { background: none; padding-top: calc(var(--arriba) + 64px) }
+.buscando .cabecera > :not(.buscador, .filtros) { display: none }
+.suras { list-style: none; padding: 0 }
+.sura { display: flex; align-items: center; height: 72px; padding: 0 8px 0 20px; content-visibility: auto; contain-intrinsic-height: 72px }
+.sura .tocar { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center }
+.sura .num { width: 38px; flex: none; color: var(--plata) } .sura.suena .num { color: inherit }
+.sura .cara { width: 48px; height: 48px; border-radius: 8px; margin-right: 14px; flex: none }
+.sura .txt { flex: 1; min-width: 0 }
+.sura .txt > div:first-child { display: flex; align-items: center; gap: 6px }
+.sura .txt .i { width: 15px; height: 15px; color: var(--plata) }
+.sura .txt .fino { display: flex; gap: 10px; color: var(--plata) }
+.sura .ar { height: 40px; margin-left: 10px; flex: none; fill: currentColor; overflow: visible }
+.desc { width: 48px; height: 48px; display: grid; place-items: center; flex: none; color: var(--plata) }
+.desc .i { width: 22px; height: 22px; opacity: .75 } .desc.hecha .i { width: 18px; height: 18px; opacity: 1 } .desc.fallo { color: var(--aviso) }
+.anillo { width: 20px; height: 20px; border-radius: 50%; background: conic-gradient(var(--tinta) calc(var(--p) * 1turn), var(--vivo) 0); mask: radial-gradient(circle, transparent 7px, #000 7.5px); -webkit-mask: radial-gradient(circle, transparent 7px, #000 7.5px) }
+.vacia { padding: 32px 20px; color: var(--plata) }
+
+/* Reproductor: la barra pequeña y la pantalla entera son la misma pieza */
+#reproductor { position: fixed; inset: 0; z-index: 10; background: var(--alto); transform: translateY(calc(100% - var(--mini) - var(--abajo))); transition: transform .38s var(--suave), background-color .35s; overscroll-behavior: contain }
+#reproductor.abierto { transform: none } #reproductor.suelto { transition: none }
+.mini { position: absolute; inset: 0 0 auto; height: var(--mini); display: flex; align-items: center; padding: 0 8px 0 12px; max-width: 640px; margin: 0 auto; transition: opacity .2s }
+.mini::before, .mini::after { content: ''; position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--vivo) }
+.mini::after { background: var(--oro); width: 100%; transform-origin: left; transform: scaleX(var(--parte, 0)) }
+.abierto .mini { opacity: 0; pointer-events: none; visibility: hidden }
+.mini .abrir { flex: 1; min-width: 0; display: flex; align-items: center; height: 100% }
+.mini .cara { width: 50px; height: 50px; border-radius: 8px; margin-right: 14px; flex: none }
+.mini .abrir > div { min-width: 0; flex: 1 }
+.mini .redondo { width: 52px; height: 52px } .mini .redondo .i { width: 32px; height: 32px }
+.grande { height: 100%; max-width: 480px; margin: 0 auto; padding: calc(var(--arriba) + 8px) 24px calc(var(--abajo) + 12px); display: flex; flex-direction: column; opacity: 0; transition: opacity .25s; visibility: hidden }
+.abierto .grande, .suelto .grande { opacity: 1; visibility: visible }
+.entre { display: flex; align-items: center; justify-content: space-between }
+.boton { width: 48px; height: 48px; display: grid; place-items: center; color: var(--plata); flex: none }
+.boton .i { width: 26px; height: 26px } .boton.si { color: var(--oro) }
+.cabo { margin: 0 -12px } .cabo > :first-child .i { width: 32px; height: 32px }
+.dorado { flex: 1; min-height: 80px; margin: 20px 0; display: grid; place-items: center; touch-action: none }
+.dorado svg { grid-area: 1 / 1; width: 100%; height: 100%; max-height: 300px; min-height: 0; fill: var(--vivo); overflow: visible; transition: fill .35s }
+.dorado { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden }
+.dorado .oro { fill: url(#hoja-oro); clip-path: inset(-5% -2% -5% calc((1 - var(--parte, 0)) * 100%)) }
+.voz { display: flex; align-items: center; min-height: 60px; max-width: 100%; align-self: flex-start }
+.voz .cara { width: 44px; height: 44px; border-radius: 8px; margin-right: 12px; flex: none }
+.voz .i { width: 22px; height: 22px; margin-left: 4px; color: var(--plata) }
+.tiempo { position: relative; height: 40px; margin-top: 12px; touch-action: none; cursor: pointer }
+.tiempo::before, .tiempo i { content: ''; position: absolute; top: 18px; left: 0; width: 100%; height: 4px; border-radius: 2px; background: var(--vivo) }
+.tiempo i { background: var(--oro); width: calc(var(--parte, 0) * 100%) }
+.tiempo b { position: absolute; top: 13px; left: calc(var(--parte, 0) * (100% - 14px)); width: 14px; height: 14px; border-radius: 50%; background: var(--oro); transition: transform .15s }
+.tiempo.tocando b { transform: scale(1.6) }
+.centro { margin: 20px -8px }
+.centro .redondo .i { width: 32px; height: 32px } .centro .redondo:first-child .i, .centro .redondo:last-child .i { width: 40px; height: 40px }
+.centro .principal { width: 84px; height: 84px; background: var(--tinta); color: var(--fondo); position: relative } .centro .principal .i { width: 46px; height: 46px }
+.cargando::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 4px solid transparent; border-top-color: var(--oro); animation: gira 1s linear infinite }
+@keyframes gira { to { transform: rotate(1turn) } }
+.formato { display: flex; align-items: center; gap: 6px; padding: 12px; color: var(--plata); min-width: 0 } .formato .i { width: 18px; height: 18px }
+
+/* Hojas que suben desde abajo */
+dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: 560px; max-height: 82dvh; margin: 0 auto; padding: 22px 0 calc(var(--abajo) + 20px); border: 0; border-radius: 24px 24px 0 0; background: var(--alto); color: var(--tinta); overflow-y: auto; overscroll-behavior: contain; animation: sube .32s var(--suave) }
+dialog::backdrop { background: #0008 }
+@keyframes sube { from { transform: translateY(60%); opacity: 0 } }
+dialog h2 { padding: 0 24px 10px } dialog p { padding: 0 24px 12px; color: var(--plata) }
+.opcion { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 24px }
+.opcion .cara { width: 56px; height: 56px; border-radius: 8px; flex: none } .opcion > div { min-width: 0; flex: 1 }
+.opcion > .i { color: var(--plata) } .opcion.si { color: var(--oro) }
+.boton-lleno { display: block; width: 100%; min-height: 54px; border-radius: 27px; background: var(--tinta); color: var(--fondo); font-weight: 700; font-size: 18px; text-align: center }
+.boton-texto { display: block; width: 100%; min-height: 48px; text-align: center; color: var(--plata); font-weight: 500 }
+dialog .botones { padding: 8px 24px 0 }
+
+#aviso { position: fixed; left: 16px; right: 16px; bottom: calc(var(--mini) + var(--abajo) + 16px); max-width: 480px; margin: 0 auto; width: fit-content; padding: 12px 16px; border-radius: 14px; background: var(--tinta); color: var(--fondo); z-index: 50; opacity: 0; transform: translateY(12px); transition: .25s var(--suave); pointer-events: none }
+#aviso.ver { opacity: 1; transform: none }
+
+/* Bienvenida */
+#bienvenida { position: fixed; inset: 0; z-index: 30; background: var(--fondo); overflow-y: auto; transition: background-color .35s }
+.paso { min-height: 100%; max-width: 480px; margin: 0 auto; padding: calc(var(--arriba) + 24px) 24px calc(var(--abajo) + 20px); display: flex; flex-direction: column }
+.paso p { color: var(--plata); padding-top: 8px; text-wrap: pretty } .paso .pie { margin-top: auto; padding-top: 24px }
+.paso .dorado { flex: 1 1 140px; min-height: 120px; max-height: 300px; --parte: 1 }
+.paso .dorado .oro { animation: dorar 1.1s var(--suave) }
+@keyframes dorar { from { clip-path: inset(-5% -2% -5% 100%) } }
+.colores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px 0 4px }
+.color { text-align: center; font-size: 15px; line-height: 20px }
+.color i { display: grid; place-items: center; height: 76px; margin-bottom: 6px; border-radius: 12px; background: var(--c-fondo); border: 2px solid var(--c-vivo); fill: var(--c-oro) } .color svg { height: 38px }
+.color[aria-checked=true] i { outline: 3px solid var(--tinta); outline-offset: 2px }
+.elige { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 12px 16px; margin-top: 12px; border-radius: 16px; background: var(--alto); border: 2px solid transparent }
+.elige[aria-checked=true] { border-color: var(--oro) } .elige > div { flex: 1; min-width: 0 } .elige .i { color: var(--plata) }
+.consejos { list-style: none; padding: 12px 0 0 } .consejos li { padding: 12px 0 } .consejos b { display: block; font-size: 19px; line-height: 24px; font-weight: 500 } .consejos span { color: var(--plata); display: block; padding-top: 2px }
+.pasos { counter-reset: n } .pasos li { counter-increment: n; display: grid; grid-template-columns: 40px 1fr; align-items: start } .pasos li::before { content: counter(n); grid-row: span 2; font-size: 24px; line-height: 26px; font-weight: 700; color: var(--oro) } .pasos .i { display: inline-block; width: 22px; height: 22px; vertical-align: -5px }
+
+/* La foto crece desde la portada hasta su sitio en el álbum */
+::view-transition-group(*) { animation-duration: .3s; animation-timing-function: var(--suave) }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s }
+@media (max-height: 640px) { .dorado { margin: 8px 0 } .centro { margin: 8px -8px } }
+@media (prefers-reduced-motion: reduce) { *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .01s !important; transition-duration: .01s !important } }
+.fuerte { font-weight: 500 } .mal, .plata.mal { color: var(--aviso) } .en-hoja { padding: 0 24px } .colores.en-hoja { padding: 8px 24px 4px } .boton-lleno:disabled { opacity: .4 }
